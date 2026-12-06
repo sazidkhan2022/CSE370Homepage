@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HFL - Heaven Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Montserrat:wght@700&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1e3463;overflow-x:hidden;font-family:Poppins,sans-serif}
+#wrap{width:100vw;overflow:hidden}
+#stage{position:relative;width:2048px;height:1152px;transform-origin:0 0;overflow:hidden;
+  background:linear-gradient(135deg,#6bb8ff 0%,#5aa5ff 100%)}
+#stage>*{position:absolute}
+.left{left:0;top:0;width:1302px;height:1152px;background:#1e3463}
+.logo{left:76px;top:62px;font:800 118px/1.1 Poppins;color:#fff;letter-spacing:2px}
+.search{left:312px;top:90px;width:701px;height:73px;border-radius:40px;background:#1b2d57;border:0;
+  padding-left:40px;font:600 36px Poppins;color:#c5cde0;outline:0}
+.search::placeholder{color:#c5cde0}
+.nav{top:88px;color:#fff;font:700 23px Montserrat;text-decoration:none;cursor:pointer}
+.cart{left:1868px;top:37px;width:97px;height:97px;border-radius:50%;background:#1e3463;display:grid;place-items:center;cursor:pointer}
+.cart svg{width:52px;height:52px}
+#count{position:absolute;right:-4px;top:-4px;background:#ff5a4f;color:#fff;font:700 20px Poppins;
+  min-width:34px;height:34px;border-radius:17px;display:grid;place-items:center;transition:transform .2s}
+.h1{left:72px;top:336px;font:700 118px/1.1 Poppins;color:#5aafff}
+.h2{left:72px;top:452px;font:700 118px/1.1 Poppins;color:#fff}
+.rule{left:640px;top:504px;width:197px;height:2px;background:#9aa7c7}
+.script{left:90px;top:572px;font:400 40px 'Kaushan Script',cursive;color:#dfe3ee;letter-spacing:1px;word-spacing:6px}
+.sub{left:85px;top:632px;font:600 33px Poppins;color:#b3bbcf;white-space:nowrap}
+.btn{left:65px;top:710px;width:405px;height:120px;border-radius:60px;background:#243a63;border:0;color:#fff;
+  font:700 44px Poppins;cursor:pointer;transition:.2s}
+.btn:hover{background:#2c4a7f;transform:scale(1.03)}
+.sq{left:200px;top:923px;width:56px;height:56px;background:#fff;border:0;cursor:pointer;display:grid;place-items:center}
+.gt{left:277px;top:923px;width:30px;height:56px;background:none;border:0;cursor:pointer}
+.quote{left:199px;top:995px;width:720px;color:#fff;font:700 19.5px/25.5px Poppins;transition:opacity .3s}
+.dots{left:190px;top:1080px;display:flex}
+.dots i{width:25px;height:25px;border-radius:50%;background:#101b36;margin-right:6px;cursor:pointer}
+.dots i.on{background:#5aafff}
+/* login */
+.card{left:974px;top:209px;width:674px;height:675px;background:#fff;padding:40px 56px;font-family:Arial,Helvetica,sans-serif;z-index:5}
+.card h2{font-size:46px;color:#1b1b1b;margin-top:2px}
+.card p{font-size:26px;color:#777;margin-top:18px}
+.card label{display:block;font-weight:700;font-size:23px;color:#222;margin-top:40px}
+.card input{width:100%;height:84px;margin-top:14px;border:2px solid #e3ebe1;border-radius:26px;background:#f6fbf4;
+  padding:0 30px;font-size:27px;color:#222;outline:0}
+.card input:focus{border-color:#4d8fe8}
+.card label+input{margin-top:14px}
+#err{height:26px;font-size:20px;color:#d33;margin-top:10px}
+.signin{width:100%;height:82px;border:0;border-radius:41px;margin-top:20px;font:700 28px Arial;color:#5b7cf5;cursor:pointer;
+  background:linear-gradient(90deg,#0a78d8,#5b7ff0 55%,#b684f5)}
+.forgot{font-size:21px!important;margin-top:28px!important}
+/* carousel */
+.chev{width:50px;height:36px;background:none;border:0;cursor:pointer;color:#c0623a}
+.chev svg{width:100%;height:100%}
+.bag{width:70px;height:120px;transition:transform .35s,opacity .35s}
+.vtext{left:1812px;top:352px;width:476px;height:100px;transform-origin:0 0;transform:translate(0,476px) rotate(-90deg);
+  color:#fff;font:700 15.5px/22px Poppins;transform:rotate(-90deg) translate(-476px,98px);}
+#toast{left:50%;top:30px;transform:translateX(-50%);background:#fff;color:#1e3463;padding:14px 30px;border-radius:30px;
+  font:700 24px Poppins;opacity:0;transition:.3s;z-index:20;pointer-events:none}
+#toast.show{opacity:1}
+
+/* ===== extras ===== */
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes march{to{stroke-dashoffset:-52}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise-p{from{transform:translateY(0);opacity:0}15%{opacity:.7}to{transform:translateY(-1200px);opacity:0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(90,175,255,.55)}100%{box-shadow:0 0 0 30px rgba(90,175,255,0)}}
+.logo,.search,.h2,.script,.sub,.btn,.card{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.search{animation-delay:.1s}.h2{animation-delay:.2s}.script{animation-delay:.35s}.sub{animation-delay:.45s}.btn{animation-delay:.6s}.card{animation-delay:.3s}
+.h1{background:linear-gradient(90deg,#5aafff 20%,#d4ebff 45%,#5aafff 70%);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s both,shimmer 3.5s linear 1s infinite}
+.btn{animation:rise .9s .6s both,ring 2.2s 1.6s infinite}
+.bag{animation:floaty 3.2s ease-in-out infinite}
+.bag:nth-child(2){animation-delay:.5s}.bag:nth-child(3){animation-delay:1s}
+.bag:hover{filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.signin{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.signin:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(91,127,240,.45)}
+.signin::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 3s infinite}
+@keyframes sheen{0%{left:-60%}60%,100%{left:130%}}
+.card{box-shadow:0 30px 60px rgba(10,25,60,.35);border-radius:6px}
+.cstitch{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.cstitch rect{fill:none;stroke:#7fb4f5;stroke-width:3;stroke-dasharray:14 10;animation:march 1.6s linear infinite}
+.overlay{left:0;top:0;width:2048px;height:1152px;pointer-events:none;z-index:4}
+.seam{stroke:#fff;stroke-width:4;stroke-dasharray:16 12;opacity:.55;animation:march 2s linear infinite}
+.badge{left:790px;top:330px;width:160px;height:160px;animation:rise 1s .8s both}
+.badge .ring{width:100%;height:100%;animation:spin 14s linear infinite}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font:800 30px Poppins;color:#fff;text-align:center;line-height:1}
+.pt{border-radius:50%;background:#fff;opacity:0;animation:rise-p linear infinite;z-index:0}
+.cart:hover{transform:scale(1.08)}.cart{transition:transform .2s}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="left"></div>
+  <div class="logo">HFL</div>
+  <input class="search" placeholder="Search">
+  <a class="nav" style="left:1642px">HOME</a>
+  <a class="nav" style="left:1754px">ABOUT</a>
+  <div class="cart" id="cart">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 2h4l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/></svg>
+    <span id="count">0</span>
+  </div>
+
+  <div class="h1">HEAVEN</div>
+  <div class="h2">FASHION</div>
+  <div class="rule"></div>
+  <div class="script" id="script">Uspech Shoulder Blackpato</div>
+  <div class="sub" id="sub">Carry DSLR CAMERA SLR lens Camera Bag</div>
+  <button class="btn" id="add">add to cart</button>
+
+  <button class="sq" id="prev"><svg width="34" height="40" viewBox="0 0 34 40" fill="none" stroke="#000" stroke-width="3.5"><path d="M26 4 8 20l18 16"/></svg></button>
+  <button class="gt" id="next"><svg width="30" height="48" viewBox="0 0 30 48" fill="none" stroke="#fff" stroke-width="3"><path d="M6 8l18 16L6 40"/></svg></button>
+  <div class="quote" id="quote">In motivating people, you've got to engage their minds and their hearts. I motivate people, I hope, by example - and perhaps by excitement, by having productive ideas to make others feel involved.</div>
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+
+  <!-- login -->
+  <form class="card" id="form" novalidate>
+    <svg class="cstitch" viewBox="0 0 674 675"><rect x="12" y="12" width="650" height="651" rx="4"/></svg>
+    <h2>Welcome back</h2>
+    <p>Sign in to continue to your shift.</p>
+    <label for="eid">Employee ID</label>
+    <input id="eid" value="EMP-0412" autocomplete="username">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" value="password123" autocomplete="current-password">
+    <div id="err"></div>
+    <button class="signin" type="submit">Sign in</button>
+    <p class="forgot">Forgot your password? Ask your supervisor to reset it.</p>
+  </form>
+
+  <!-- product slider -->
+  <button class="chev" id="up" style="left:1782px;top:287px"><svg viewBox="0 0 50 36" fill="none" stroke="currentColor" stroke-width="4"><path d="M3 32 25 6l22 26"/></svg></button>
+  <div id="bags"></div>
+  <button class="chev" id="down" style="left:1785px;top:836px"><svg viewBox="0 0 50 36" fill="none" stroke="currentColor" stroke-width="4"><path d="M3 4l22 26L47 4"/></svg></button>
+  <div class="vtext">Be Impeccable With Your Word. Speak with integrity. Say only what you mean. Avoid using the word to speak against yourself or to gossip about others. Use the power of your word in the direction of truth and love.</div>
+  <div id="toast"></div>
+
+
+  <!-- sewing machine stitch overlay -->
+  <svg class="overlay" viewBox="0 0 2048 1152">
+    <defs><clipPath id="clipS"><rect id="clipR" x="60" y="800" width="0" height="140"/></clipPath></defs>
+    <line class="seam" x1="1302" y1="0" x2="1302" y2="1152"/>
+    <path d="M70 878 H930" stroke="#3b5588" stroke-width="2" stroke-dasharray="2 8" fill="none"/>
+    <path d="M70 878 H930" stroke="#ffd36b" stroke-width="5" stroke-dasharray="18 10" stroke-linecap="round" fill="none" clip-path="url(#clipS)"/>
+    <g id="needle">
+      <path id="thread" d="" stroke="#ffd36b" stroke-width="2" fill="none"/>
+      <rect x="-26" y="-150" width="52" height="46" rx="10" fill="#cfd6ea"/>
+      <rect x="-8" y="-104" width="16" height="42" fill="#8f9bb8"/>
+      <line id="nd" x1="0" y1="-62" x2="0" y2="-8" stroke="#e8ecf6" stroke-width="3" stroke-linecap="round"/>
+      <rect x="-14" y="-12" width="28" height="6" rx="3" fill="#aab4cc"/>
+    </g>
+    <text x="70" y="925" fill="#7f94c4" font-family="Poppins" font-weight="600" font-size="16" letter-spacing="3" opacity=".0" id="stTxt">STITCHED WITH LOVE</text>
+  </svg>
+  <div class="badge"><svg class="ring" viewBox="0 0 160 160"><defs><path id="circ" d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0"/></defs>
+    <circle cx="80" cy="80" r="76" fill="#5aafff" opacity=".25"/>
+    <text font-family="Poppins" font-weight="700" font-size="15" fill="#fff" letter-spacing="3"><textPath href="#circ">NEW ARRIVAL • BEST SELLER • HFL •</textPath></text></svg><b>NEW</b></div>
+  <svg width="0" height="0"><defs>
+    <symbol id="bagS" viewBox="0 0 70 120">
+      <rect x="14" y="2" width="14" height="12" rx="5" fill="none" stroke="#c9822a" stroke-width="4"/>
+      <rect x="42" y="2" width="14" height="12" rx="5" fill="none" stroke="#c9822a" stroke-width="4"/>
+      <rect x="6" y="10" width="58" height="106" rx="16" fill="#26335a"/>
+      <rect x="10" y="62" width="50" height="50" rx="10" fill="#e39a33"/>
+      <rect x="2" y="48" width="12" height="40" rx="5" fill="#d98a2b"/>
+      <rect x="56" y="48" width="12" height="40" rx="5" fill="#d98a2b"/>
+      <circle cx="35" cy="34" r="12" fill="#3a4a7a" stroke="#cfd6ea" stroke-width="2"/>
+      <path d="M35 27l6 14h-4l-2-5-2 5h-4z" fill="#fff"/>
+      <rect x="27" y="86" width="16" height="10" rx="2" fill="#fff"/>
+      <rect x="30" y="52" width="10" height="2" fill="#fff" opacity=".7"/>
+    </symbol></defs></svg>
+</div></div>
+
+<script>
+// scale the fixed 2048x1152 design to the window width
+const stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
+function fit(){const s=innerWidth/2048;stage.style.transform=`scale(${s})`;wrap.style.height=1152*s+'px'}
+addEventListener('resize',fit);fit();
+
+// toast
+const toast=document.getElementById('toast');
+function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),1800)}
+
+// bag slider (up / down)
+const bagsEl=document.getElementById('bags');
+const tops=[350,513,673];
+for(let i=0;i<3;i++){bagsEl.insertAdjacentHTML('beforeend',`<svg class="bag" style="position:absolute;left:${1770+(i==1?1:0)}px;top:${tops[i]}px"><use href="#bagS"/></svg>`)}
+const bags=[...bagsEl.children];
+function shift(dir){bags.forEach(b=>{b.style.transform=`translateY(${dir*-18}px)`;b.style.opacity=.5});
+  setTimeout(()=>bags.forEach(b=>{b.style.transform='';b.style.opacity=1}),300)}
+document.getElementById('up').onclick=()=>shift(1);
+document.getElementById('down').onclick=()=>shift(-1);
+
+// product + quote carousel (< >)
+const items=[
+ ["Uspech Shoulder Blackpato","Carry DSLR CAMERA SLR lens Camera Bag","In motivating people, you've got to engage their minds and their hearts. I motivate people, I hope, by example - and perhaps by excitement, by having productive ideas to make others feel involved."],
+ ["Urban Traveler Daypack","Waterproof Laptop Backpack For Daily Use","Fashion is about dressing according to what's fashionable. Style is more about being yourself."],
+ ["Classic Canvas Rucksack","Lightweight School and Travel Bag","Elegance is not about being noticed, it's about being remembered."],
+ ["Trail Pro Backpack","Outdoor Hiking Bag With Rain Cover","Simplicity is the keynote of all true elegance."]];
+let cur=0;const dots=[...document.querySelectorAll('#dots i')];
+const q=document.getElementById('quote');
+function show(n){cur=(n+items.length)%items.length;
+  script.textContent=items[cur][0];sub.textContent=items[cur][1];
+  q.style.opacity=0;setTimeout(()=>{q.textContent=items[cur][2];q.style.opacity=1},200);
+  dots.forEach((d,i)=>d.classList.toggle('on',i==cur))}
+prev.onclick=()=>show(cur-1);next.onclick=()=>show(cur+1);
+dots.forEach((d,i)=>d.onclick=()=>show(i));
+setInterval(()=>show(cur+1),6000);
+
+// add to cart
+let n=0;const count=document.getElementById('count');
+add.onclick=()=>{n++;count.textContent=n;count.style.transform='scale(1.4)';
+  setTimeout(()=>count.style.transform='',200);say('Added to cart: '+items[cur][0])};
+
+// login
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();const id=eid.value.trim(),p=pw.value;
+  if(!/^EMP-\d{4}$/i.test(id)){err.textContent='Employee ID must look like EMP-0412';return}
+  if(p.length<6){err.textContent='Password must be at least 6 characters';return}
+  err.textContent='';say('Welcome back, '+id.toUpperCase()+'!')});
+
+// ===== sewing machine stitch animation =====
+const clipR=document.getElementById('clipR'),needle=document.getElementById('needle'),
+      thread=document.getElementById('thread'),stTxt=document.getElementById('stTxt');
+const X0=70,X1=930,DUR=6000;let t0=performance.now();
+function sew(now){
+  let p=((now-t0)%(DUR+1500))/DUR;const done=p>=1;p=Math.min(p,1);
+  const x=X0+(X1-X0)*p;
+  const dip=done?0:Math.abs(Math.sin(x/9)); // needle goes down on each stitch
+  const y=878-(done?40:(1-dip)*34);
+  clipR.setAttribute('width',done?X1-60+20:x-60);
+  needle.setAttribute('transform',`translate(${done?X1+30:x},${y})`);
+  thread.setAttribute('d',done?'':`M0 -62 C20 -100 60 -130 90 -190`);
+  stTxt.setAttribute('opacity',done?.9:0);
+  requestAnimationFrame(sew)}
+requestAnimationFrame(sew);
+
+// floating particles in the right panel
+for(let i=0;i<16;i++){const d=document.createElement('div');d.className='pt';const sz=6+Math.random()*14;
+  d.style.cssText=`left:${1340+Math.random()*680}px;top:${900+Math.random()*250}px;width:${sz}px;height:${sz}px;`+
+  `animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*15}s`;
+  stage.insertBefore(d,stage.querySelector('.left').nextSibling)}
+</script>
+</body>
+</html>
